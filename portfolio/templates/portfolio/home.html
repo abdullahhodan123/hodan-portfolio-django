@@ -7,11 +7,18 @@
   <meta name="description" content="Abdullah Hodan builds ERP, restaurant and e-commerce systems with Django, React and PostgreSQL. Available for freelance, remote.">
   {% load static %}
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#top">HODAN<span>.DEV</span></a>
-  <nav>
+  <button class="nav-toggle" type="button" aria-expanded="false"
+          aria-controls="site-nav" aria-label="Open menu">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav id="site-nav" aria-label="Main">
     <a href="#services">Services</a>
     <a href="#work">Work</a>
     <a href="#process">Process</a>
@@ -262,5 +269,6 @@
 <footer class="site-footer">
   <p>© {% now "Y" %} Abdullah Hodan · HODAN.DEV · Django + React</p>
 </footer>
+<script src="{% static 'js/nav.js' %}" defer></script>
 </body>
 </html>
