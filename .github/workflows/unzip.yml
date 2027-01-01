@@ -1,0 +1,24 @@
+name: Unzip project
+on:
+  push:
+    paths: ['hodan-portfolio-django.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project to repo root
+        run: |
+          unzip -o hodan-portfolio-django.zip
+          cp -a hodan-portfolio-django/. .
+          rm -rf hodan-portfolio-django hodan-portfolio-django.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "Abdullah Hodan"
+          git config user.email "abdullahhodan448@gmail.com"
+          git add -A
+          git commit -m "Extract Django portfolio project" || echo "nothing to commit"
+          git push
