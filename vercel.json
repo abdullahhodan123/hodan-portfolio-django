@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"bash build_files.sh","rewrites":[{"destination":"/api/index.py","source":"/(.*)"}]}
