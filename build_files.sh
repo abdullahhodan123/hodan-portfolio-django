@@ -7,3 +7,4 @@ set -e
 pip install --break-system-packages -r requirements.txt
 python manage.py collectstatic --noinput
 mkdir -p public
+printf 'User-agent: *\nAllow: /\n' > public/robots.txt
