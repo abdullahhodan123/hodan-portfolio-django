@@ -1,9 +1,37 @@
-"""Seed the five real portfolio projects. Safe to run repeatedly (idempotent)."""
+"""Seed the seven real portfolio projects. Safe to run repeatedly (idempotent)."""
 from django.core.management.base import BaseCommand
 
 from portfolio.models import Project
 
 PROJECTS = [
+    {
+        "slug": "amar-bazar-ecommerce-business-management",
+        "title": "Amar Bazar — E-Commerce & Business Management System",
+        "description": (
+            "Online grocery store with guest checkout and cash on delivery, "
+            "order tracking, manual phone/Facebook orders, sales and profit "
+            "reports, and a fully dynamic admin — responsive on every device."
+        ),
+        "tech_stack": "Python, Django, PostgreSQL, Cloudinary, HTML, CSS, JavaScript, Responsive Design",
+        "live_url": "https://amar-bazar-django.vercel.app",
+        "static_image": "images/project-amar-bazar.png",
+        "status": Project.Status.LIVE,
+        "sort_order": 1,
+    },
+    {
+        "slug": "research-team-bioinformatics-website",
+        "title": "Research Team — Bioinformatics Research Website",
+        "description": (
+            "Dynamic website for a bioinformatics research team — research, "
+            "projects, publications, team, courses with enrolment, services "
+            "and careers, all managed from the admin (CMS)."
+        ),
+        "tech_stack": "Python, Django, PostgreSQL, HTML, CSS, JavaScript, Content Management",
+        "live_url": "https://research-team-psi.vercel.app",
+        "static_image": "images/project-research-team.png",
+        "status": Project.Status.LIVE,
+        "sort_order": 2,
+    },
     {
         "slug": "swad-ghar-restaurant-system",
         "title": "Swad Ghar — Restaurant Management System",
@@ -15,7 +43,7 @@ PROJECTS = [
         "live_url": "https://restaurent-chi-nine.vercel.app/",
         "static_image": "images/project-swad-ghar.png",
         "status": Project.Status.LIVE,
-        "sort_order": 1,
+        "sort_order": 3,
     },
     {
         "slug": "kornofuly-biggan-academy-website",
@@ -28,7 +56,7 @@ PROJECTS = [
         "live_url": "https://kornofuli-g5oa.vercel.app/",
         "static_image": "images/project-kornofuly.png",
         "status": Project.Status.LIVE,
-        "sort_order": 2,
+        "sort_order": 4,
     },
     {
         "slug": "lakshmipur-university-ums",
@@ -41,7 +69,7 @@ PROJECTS = [
         "live_url": "https://ums-1-tump.onrender.com/",
         "static_image": "images/project-ums.png",
         "status": Project.Status.LIVE,
-        "sort_order": 3,
+        "sort_order": 5,
     },
     {
         "slug": "e-commerce-platform",
@@ -55,7 +83,7 @@ PROJECTS = [
         "live_url": "",
         "static_image": "images/project-ecommerce.png",
         "status": Project.Status.COMPLETED,
-        "sort_order": 4,
+        "sort_order": 6,
     },
     {
         "slug": "ai-doctor-finder",
@@ -68,13 +96,13 @@ PROJECTS = [
         "live_url": "",
         "static_image": "images/project-ai-doctor.png",
         "status": Project.Status.COMPLETED,
-        "sort_order": 5,
+        "sort_order": 7,
     },
 ]
 
 
 class Command(BaseCommand):
-    help = "Create or update the five portfolio projects (idempotent)."
+    help = "Create or update the seven portfolio projects (idempotent)."
 
     def handle(self, *args, **options):
         created = updated = 0

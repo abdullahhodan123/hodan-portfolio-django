@@ -25,7 +25,7 @@ and are managed from the Django admin panel.
    pip install -r requirements.txt
    ```
 
-4. Create the database tables and load the 5 projects:
+4. Create the database tables and load the 7 projects:
 
    ```powershell
    python manage.py migrate
@@ -96,7 +96,7 @@ Log in at http://127.0.0.1:8000/admin/ with your superuser account:
 
 - **Projects** — add, edit, hide (`is_published`), reorder (`sort_order`),
   set the badge (Live / In production / Completed), live URL and screenshot.
-  `python manage.py seed_portfolio` re-loads the original 5 projects and is
+  `python manage.py seed_portfolio` re-loads the 7 seeded projects and is
   safe to run repeatedly.
 - **Contact messages** — every message from the public contact form is saved
   here. Mark them read as you reply.
