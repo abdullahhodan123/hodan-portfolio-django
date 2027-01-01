@@ -220,3 +220,6 @@ details{box-shadow:0 4px 14px rgba(22,38,63,.05)}
   .hero-photo::before{width:min(100%,292px);transform:translate(10px,10px)}
   .hero-photo img{max-width:272px;aspect-ratio:4/4.2;object-position:50% 14%}
 }
+
+/* blob must not take a grid cell */
+.hero-blob{position:absolute !important}
